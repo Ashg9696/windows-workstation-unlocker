@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "windows-workstation-unlocker"
+version = "1.0.0"
+description = "High-RAM Windows workstation kernel limit unlocker (Desktop Heap, ephemeral TCP ports) and deterministic host process shield."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+dependencies = []

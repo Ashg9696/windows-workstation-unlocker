@@ -1,0 +1,203 @@
+{
+  "version": 1,
+  "intervalo_s": 60,
+  "modo": "observar",
+  "ruta_puente": "D:\\Agents\\Claude_GPT_Bridge",
+  "carpeta_estado": "estado",
+  "despertar_esperas_s": [
+    600,
+    1200,
+    2400
+  ],
+  "despertar_max": 3,
+  "reaperturas_max": 2,
+  "latido_despachador_max_s": 300,
+  "astras": {
+    "estado": "D:\\Agents\\Claude_GPT_Bridge\\estado-astras.json",
+    "proyecto_por_chat": {
+      "Astra webapp": "webapp"
+    },
+    "proyecto_por_defecto": "sin-proyecto"
+  },
+  "encargos_raiz": "encargos",
+  "interruptores_por_defecto": {
+    "despertar": false,
+    "reabrir_despacho": false,
+    "reiniciar_despachador": false,
+    "despachar": false
+  },
+  "proyectos": {
+    "core_app": {
+      "raiz": "D:\\Archive\\core_app-olas\\rescate-10nov",
+      "fuentes": [
+        {
+          "tipo": "cola-despachador",
+          "cola": "D:\\Archive\\core_app-olas\\rescate-10nov\\core_app\\docs\\frentes\\_ORQUESTADOR\\_cola.json",
+          "abiertas": "D:\\Archive\\core_app-olas\\rescate-10nov\\core_app\\docs\\frentes\\_ORQUESTADOR\\_abiertas.json",
+          "latido": "D:\\Archive\\core_app-olas\\rescate-10nov\\core_app\\docs\\frentes\\_ORQUESTADOR\\_despachador-latido.txt",
+          "raiz_entregas": "D:\\Archive\\core_app-olas\\rescate-10nov",
+          "remapeo_rutas": {
+            "~/core_app-olas": "D:\\Archive\\core_app-olas"
+          },
+          "comprobaciones_por_clase": {
+            "construccion": [
+              "suite-core_app"
+            ]
+          },
+          "silencio_max_s": 900,
+          "plazo_s": 14400
+        },
+        {
+          "tipo": "carpeta-encargos",
+          "carpeta": "encargos\\core_app"
+        }
+      ],
+      "comprobaciones": {
+        "suite-core_app": {
+          "tipo": "comando",
+          "argv": [
+            "python",
+            "-m",
+            "pytest",
+            "-q"
+          ],
+          "cwd": "D:\\Archive\\core_app-olas\\rescate-10nov\\core_app",
+          "timeout_s": 900
+        }
+      },
+      "despacho": {
+        "max_en_vuelo": 5,
+        "por_vuelta": 1,
+        "modelos": [
+          "claude-sonnet-5-5"
+        ],
+        "modelo_por_defecto": "claude-sonnet-5-5",
+        "raices_fichas": [
+          "D:\\Archive\\core_app-olas\\rescate-10nov\\core_app\\docs\\frentes"
+        ],
+        "raices_trabajo": [
+          "D:\\Archive\\core_app-olas\\rescate-10nov"
+        ],
+        "reintentos": 2,
+        "enfriamiento_s": 600
+      },
+      "pausas": [
+        "D:\\Archive\\core_app-olas\\rescate-10nov\\PAUSA.md"
+      ],
+      "alertas": {
+        "buzon": null
+      },
+      "interruptores": {
+        "despertar": true,
+        "reabrir_despacho": true,
+        "reiniciar_despachador": false
+      },
+      "despacho_unico": {
+        "encendido": false,
+        "tope": 2,
+        "reintentos": 1,
+        "timeout_s": 5400,
+        "familias": [
+          "claude-code"
+        ],
+        "raices_trabajo": [
+          "D:\\Archive\\core_app-olas\\rescate-10nov"
+        ]
+      }
+    }
+  },
+  "despachador": {
+    "base": "D:\\Workspace\\despachador-datos",
+    "codigo": "D:\\Workspace\\wt\\despachador-unico"
+  },
+  "escudo": {
+    "encendido": true,
+    "rapida_s": 90,
+    "profunda_s": 1800,
+    "interruptores": {
+      "matar_fugas": false,
+      "matar_zombis": false,
+      "reaplicar_energia": false,
+      "deshabilitar_tareas": false
+    },
+    "fugas": {
+      "limites_gb": {
+        "node.exe": 20,
+        "chrome-headless-shell.exe": 6,
+        "pytest.exe": 20,
+        "python.exe": 20
+      },
+      "commit_pct_ram": 90,
+      "piso_global_gb": 4,
+      "tope_muertes": 3,
+      "tope_ventana_s": 600
+    },
+    "zombis": [
+      {
+        "nombre": "rg.exe",
+        "min_s": 300,
+        "sin_cpu": true
+      },
+      {
+        "nombre": "chrome-headless-shell.exe",
+        "min_s": 1200
+      },
+      {
+        "nombre": "python.exe",
+        "cmdline_contiene": "fixture_server.py",
+        "ruta_contiene": "\\temp\\",
+        "min_s": 1800,
+        "sin_cpu": true
+      }
+    ],
+    "nunca_matar": {
+      "nombres": [
+        "claude*",
+        "cursor*",
+        "code*",
+        "antigravity*",
+        "codex*",
+        "chatgpt*",
+        "gemini*",
+        "vmmem*",
+        "explorer.exe",
+        "dwm.exe"
+      ],
+      "cmdline_contiene": [
+        "servidor_mcp",
+        "-m vigia",
+        "puente.py",
+        "buzon_coordinador",
+        "despachador"
+      ],
+      "puertos": [
+        8791
+      ]
+    },
+    "tareas": {
+      "prefijos": [
+        "core_app",
+        "webapp",
+        "LRC",
+        "Empleos",
+        "Apagado"
+      ],
+      "nunca": [
+        "LRC-Despacho",
+        "LRC-SyncSheets",
+        "LRC-Respaldo",
+        "core_app-Servidor",
+        "EPYON_Backup_Pizarra",
+        "core_app-mantencion-IA",
+        "core_app-apagado",
+        "webapp-XC093-MedirCuotas",
+        "VIGIA-vigilante"
+      ]
+    },
+    "wifi": {
+      "eventos": 15,
+      "ventana_s": 600
+    },
+    "realerta_s": 21600
+  }
+}
